@@ -18,17 +18,23 @@ export const games: readonly GameDefinition[] = [
   },
 ]
 
-const ids = new Set<string>()
-for (const { id } of games) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id)) {
-    throw new Error(`Invalid or duplicate game ID: ${id}`)
+export function validateRegistry(
+  entries: readonly GameDefinition[],
+): GameDefinition | undefined {
+  const ids = new Set<string>()
+  for (const { id } of entries) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id)) {
+      throw new Error(`Invalid or duplicate game ID: ${id}`)
+    }
+    ids.add(id)
   }
-  ids.add(id)
+
+  const defaults = entries.filter((game) => game.isDefault)
+  if (defaults.length > 1) {
+    throw new Error('Only one game can be the default')
+  }
+
+  return defaults[0]
 }
 
-const defaults = games.filter((game) => game.isDefault)
-if (defaults.length > 1) {
-  throw new Error('Only one game can be the default')
-}
-
-export const defaultGame: GameDefinition | undefined = defaults[0]
+export const defaultGame = validateRegistry(games)

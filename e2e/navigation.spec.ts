@@ -1,0 +1,116 @@
+import { test as base, expect, type Page } from '@playwright/test'
+
+const test = base.extend({
+  page: async ({ page }, use) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    page.on('response', (response) => {
+      if (response.status() >= 400)
+        errors.push(`${response.status()} ${response.url()}`)
+    })
+    page.on('requestfailed', (request) =>
+      errors.push(`${request.failure()?.errorText} ${request.url()}`),
+    )
+    await use(page)
+    expect(errors).toEqual([])
+  },
+})
+
+async function catalog(page: Page) {
+  await expect(page).toHaveURL(/\/bull-games\/#\/games$/)
+  await expect(page.getByRole('heading', { name: 'Ігри' })).toBeVisible()
+  await expect(page.locator('main a')).toHaveCount(1)
+}
+async function game(page: Page) {
+  await expect(page).toHaveURL(/\/bull-games\/#\/games\/first-game$/)
+  await expect(page.getByRole('heading', { name: 'Перша гра' })).toBeVisible()
+  await expect(page.getByText('Це перша гра!')).toBeVisible()
+}
+
+for (const root of ['./', '#/']) {
+  test(`automatic launch from ${root} and return to catalog`, async ({
+    page,
+  }) => {
+    await page.goto(root)
+    await game(page)
+    await page.getByRole('link', { name: 'Назад до ігор' }).click()
+    await catalog(page)
+    await page.reload()
+    await catalog(page)
+  })
+  for (const [variant, port] of [
+    ['disabled', 4181],
+    ['unmarked', 4182],
+  ] as const) {
+    test(`${variant} startup from ${root} opens the catalog`, async ({
+      page,
+    }) => {
+      await page.goto(`http://127.0.0.1:${port}/bull-games/${root}`)
+      await catalog(page)
+      await page.getByRole('link', { name: /Перша гра/ }).click()
+      await game(page)
+    })
+  }
+}
+
+test('direct game URL, refresh, brand and browser history', async ({
+  page,
+}) => {
+  await page.goto('#/games/first-game')
+  await game(page)
+  await page.reload()
+  await game(page)
+  await page.getByRole('link', { name: 'Bull Games' }).click()
+  await catalog(page)
+  await page.goBack()
+  await game(page)
+  await page.goForward()
+  await catalog(page)
+})
+
+for (const input of ['keyboard', 'mouse', 'touch']) {
+  test(`catalog navigation with ${input}`, async ({ page }) => {
+    if (input === 'touch')
+      await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto('#/games')
+    await catalog(page)
+    const card = page.getByRole('link', { name: /Перша гра/ })
+    if (input === 'keyboard') {
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Tab')
+      await expect(card).toBeFocused()
+      await page.keyboard.press('Enter')
+    } else if (input === 'touch') await card.tap()
+    else await card.click()
+    await game(page)
+  })
+}
+
+test('unknown game is not redirected to the default', async ({ page }) => {
+  await page.goto('#/games/unknown')
+  await expect(
+    page.getByRole('heading', { name: 'Гру не знайдено' }),
+  ).toBeVisible()
+  await page.getByRole('link', { name: 'Назад до ігор' }).click()
+  await catalog(page)
+})
+
+test('retry reloads the real game after a one-time import failure', async ({
+  page,
+}) => {
+  await page.route(
+    '**/assets/FirstGame-*.js',
+    (route) =>
+      route.fulfill({
+        contentType: 'text/javascript',
+        body: 'throw new Error("Simulated module failure")',
+      }),
+    { times: 1 },
+  )
+  await page.goto('#/games/first-game')
+  await expect(page.getByRole('alert')).toHaveText(
+    'Не вдалося завантажити гру.',
+  )
+  await page.getByRole('button', { name: 'Спробувати ще раз' }).click()
+  await game(page)
+})

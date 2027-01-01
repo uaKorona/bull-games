@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #fff9ed;
+  --color-ink: #252144;
+  --color-coral: #d33e26;
+  --color-sky-panel: #c6edff;
+  --color-action: #5036c9;
+  --font-sans: ui-rounded, 'Avenir Next', system-ui, sans-serif;
+  --spacing-gutter: clamp(1rem, 5vw, 4rem);
+  --radius-panel: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-action outline-4 outline-offset-4;
+  }
+}

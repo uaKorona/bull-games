@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 660" width="1120" height="660">
+<title>Нагодуй бичка</title>
+<defs>
+<linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#bee87a"/><stop offset="1" stop-color="#86d769"/></linearGradient>
+<g id="grass" stroke-linejoin="round">
+<ellipse cy="15" rx="69" ry="22" fill="#60ba51"/>
+<path fill="#12804c" stroke="#12804c" stroke-width="7" d="M-46 15Q-50 -6 -65 -17Q-38 -15 -29 -3L-36 -43Q-13 -32 -9 -13Q-7 -45 11 -56L15 -15Q32 -36 47 -34L37 -6L64 -15Q50 0 46 16Q0 32 -46 15"/>
+<path fill="#40c64f" d="M-43 11L-55 -10L-21 7L-31 -34L-5 -4L8 -46L12 2L40 -27L29 9L55 -9L41 13Q0 25 -43 11"/>
+<path fill="#c2f455" d="M-20 15L-35 -5L-10 8L-12 -18L4 7L24 -12L15 9L34 3L23 16Z"/>
+</g>
+<path id="sprig" d="M-10 -5L-4 1M2 0L6 -10" stroke="#569f45" opacity=".45" stroke-width="4" stroke-linecap="round"/>
+<g id="eye"><ellipse rx="16" ry="21" fill="white"/><ellipse cx="5" cy="2" rx="10" ry="14" fill="#311e29"/><circle cx="8" cy="-4" r="4" fill="white"/></g>
+<g id="leg"><rect width="23" height="45" rx="11" fill="#864332"/><rect y="31" width="24" height="15" rx="6" fill="#402738"/></g>
+</defs>
+<rect width="1120" height="660" rx="30" fill="url(#lawn)"/>
+<path fill="#ffffff" opacity=".12" d="M0 250Q200 140 490 240T1120 180V360Q780 445 490 340T0 390Z"/>
+<g font-family="Arial,sans-serif" font-weight="bold" fill="#253349">
+<rect x="24" y="24" width="226" height="56" rx="28" fill="#fffcef"/>
+<path d="M65 52H44L53 43M44 52L53 61" stroke="#253349" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="78" y="60" font-size="21">Назад до ігор</text>
+<text x="560" y="62" font-size="31" text-anchor="middle">Клацни на травичці!</text></g>
+<use xlink:href="#sprig" x="30" y="110"/>
+<use xlink:href="#sprig" x="323" y="267"/>
+<use xlink:href="#sprig" x="616" y="424"/>
+<use xlink:href="#sprig" x="909" y="581"/>
+<use xlink:href="#sprig" x="142" y="208"/>
+<use xlink:href="#sprig" x="435" y="365"/>
+<use xlink:href="#sprig" x="728" y="522"/>
+<use xlink:href="#sprig" x="1021" y="149"/>
+<use xlink:href="#sprig" x="254" y="306"/>
+<use xlink:href="#sprig" x="547" y="463"/>
+<use xlink:href="#sprig" x="840" y="620"/>
+<use xlink:href="#sprig" x="73" y="247"/>
+<use xlink:href="#sprig" x="366" y="404"/>
+<use xlink:href="#sprig" x="659" y="561"/>
+<use xlink:href="#sprig" x="952" y="188"/>
+<use xlink:href="#sprig" x="185" y="345"/>
+<use xlink:href="#sprig" x="478" y="502"/>
+<use xlink:href="#sprig" x="771" y="129"/>
+<use xlink:href="#sprig" x="1064" y="286"/>
+<use xlink:href="#sprig" x="297" y="443"/>
+<use xlink:href="#sprig" x="590" y="600"/>
+<use xlink:href="#sprig" x="883" y="227"/>
+<use xlink:href="#sprig" x="116" y="384"/>
+<use xlink:href="#sprig" x="409" y="541"/>
+<use xlink:href="#sprig" x="702" y="168"/>
+<use xlink:href="#sprig" x="995" y="325"/>
+<use xlink:href="#sprig" x="228" y="482"/>
+<use xlink:href="#sprig" x="521" y="639"/>
+<use xlink:href="#sprig" x="814" y="266"/>
+<use xlink:href="#sprig" x="47" y="423"/>
+<use xlink:href="#sprig" x="340" y="580"/>
+<use xlink:href="#sprig" x="633" y="207"/>
+<use xlink:href="#sprig" x="926" y="364"/>
+<use xlink:href="#sprig" x="159" y="521"/>
+<use xlink:href="#sprig" x="452" y="148"/>
+<use xlink:href="#sprig" x="745" y="305"/>
+<use xlink:href="#sprig" x="1038" y="462"/>
+<use xlink:href="#sprig" x="271" y="619"/>
+<use xlink:href="#sprig" x="564" y="246"/>
+<use xlink:href="#sprig" x="857" y="403"/>
+<use xlink:href="#grass" x="196" y="208"/>
+<use xlink:href="#grass" x="854" y="268"/>
+<use xlink:href="#grass" x="634" y="547"/>
+<g transform="translate(405 363)" stroke-linecap="round">
+<ellipse cy="85" rx="123" ry="21" fill="#65b54f"/>
+<path d="M-81 5Q-124 9 -126 -33" fill="none" stroke="#72342b" stroke-width="8"/>
+<path d="M-125 -23Q-151 -39 -125 -61Q-105 -39 -125 -23" fill="#472937"/>
+<use xlink:href="#leg" x="-60" y="37"/><use xlink:href="#leg" x="20" y="37"/>
+<rect x="-98" y="-48" width="162" height="118" rx="58" fill="#a65132"/>
+<path d="M-89 -9Q-72 -53 -24 -38" stroke="#d37844" stroke-width="10" fill="none"/>
+<use xlink:href="#leg" x="-82" y="45"/><use xlink:href="#leg" x="-5" y="45"/>
+<g transform="translate(54 -14) rotate(-6)">
+<path fill="#69332a" d="M-50 -34Q-125 -63 -95 -17Q-76 6 -50 -8M50 -34Q125 -63 95 -17Q76 6 50 -8"/>
+<path fill="#fff4cf" d="M-35 -50Q-86 -37 -89 -99Q-69 -69 -34 -79M35 -50Q86 -37 89 -99Q69 -69 34 -79"/>
+<rect x="-72" y="-80" width="144" height="136" rx="58" fill="#b65b36"/>
+<path fill="#63312b" d="M-43 -66Q-42 -87 -16 -83L-25 -96Q-8 -99 4 -89Q17 -109 38 -94L26 -83Q46 -81 43 -65Q33 -55 13 -64Q-2 -42 -15 -64Q-31 -54 -43 -66"/>
+<use xlink:href="#eye" x="-29" y="-20"/><use xlink:href="#eye" x="32" y="-20"/>
+<ellipse cy="28" rx="64" ry="39" fill="#ffab90"/>
+<g fill="#823b34"><ellipse cx="-23" cy="18" rx="7" ry="10"/><ellipse cx="25" cy="18" rx="7" ry="10"/></g>
+<path d="M-14 40Q3 58 24 37" fill="none" stroke="#623035" stroke-width="5"/>
+</g></g>
+<path d="M768 306L781 351L790 337L808 337Z" fill="white" stroke="#253349" stroke-width="4" stroke-linejoin="round"/>
+</svg>

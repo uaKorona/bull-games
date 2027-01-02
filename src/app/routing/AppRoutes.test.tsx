@@ -45,10 +45,10 @@ test('empty catalog shows the Ukrainian empty state', () => {
 test('catalog translates card content and links without loading the game', () => {
   const load = register()
   openRoute('/games')
-  screen.getByRole('heading', { name: 'Перша гра' })
-  screen.getByText('Зазирни в першу гру Bull Games!')
+  screen.getByRole('heading', { name: 'Нагодуй бичка' })
+  screen.getByText('Клацни на травичці, щоб бичок її з’їв!')
   expect(
-    screen.getByRole('link', { name: /Перша гра/ }).getAttribute('href'),
+    screen.getByRole('link', { name: /Нагодуй бичка/ }).getAttribute('href'),
   ).toBe('/games/fixture')
   expect(load).not.toHaveBeenCalled()
 })

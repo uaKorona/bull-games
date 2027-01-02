@@ -1,0 +1,17 @@
+.walking use[href='#leg'] {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: stride 180ms ease-in-out infinite alternate;
+}
+.walking use[href='#leg']:nth-of-type(2),
+.walking use[href='#leg']:nth-of-type(3) {
+  animation-direction: alternate-reverse;
+}
+@keyframes stride {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(28deg);
+  }
+}

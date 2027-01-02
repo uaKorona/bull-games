@@ -1,25 +1,44 @@
-// A low buzzing voice with two resonances opening from “m” into “oo”.
-export function moo(context: AudioContext) {
-  const time = context.currentTime
-  const voice = context.createOscillator()
-  voice.type = 'sawtooth'
-  voice.frequency.setValueAtTime(106, time)
-  voice.frequency.exponentialRampToValueAtTime(154, time + 0.32)
-  voice.frequency.exponentialRampToValueAtTime(89, time + 1.35)
-  const volume = context.createGain()
-  volume.gain.setValueAtTime(0, time)
-  volume.gain.linearRampToValueAtTime(0.32, time + 0.18)
-  volume.gain.linearRampToValueAtTime(0.24, time + 0.96)
-  volume.gain.linearRampToValueAtTime(0, time + 1.35)
-  volume.connect(context.destination)
-  for (const frequency of [340, 780]) {
-    const filter = context.createBiquadFilter()
-    filter.type = 'bandpass'
-    filter.Q.value = 3
-    filter.frequency.setValueAtTime(160, time)
-    filter.frequency.exponentialRampToValueAtTime(frequency, time + 0.3)
-    voice.connect(filter).connect(volume)
+import hiccup from './hiccup.wav'
+import shortSoft from './short-soft.wav'
+
+export function createMoo() {
+  const context = new AudioContext()
+  const load = (url: string) =>
+    fetch(url)
+      .then((response) => response.arrayBuffer())
+      .then((bytes) => context.decodeAudioData(bytes))
+      .catch(() => null)
+
+  const clips = { happy: load(shortSoft), sad: load(hiccup) }
+
+  return {
+    resume() {
+      if (context.state === 'suspended') void context.resume().catch(() => {})
+    },
+    async play(mood: 'happy' | 'sad') {
+      const buffer = await clips[mood]
+      if (!buffer || context.state !== 'running') return
+      const source = context.createBufferSource()
+      source.buffer = buffer
+      if (mood === 'happy') {
+        source.connect(context.destination)
+        source.start()
+        return
+      }
+
+      // Let the first moo fall in pitch and fade before the high hiccup.
+      const now = context.currentTime
+      const gain = context.createGain()
+      source.playbackRate.setValueAtTime(1, now)
+      source.playbackRate.linearRampToValueAtTime(0.68, now + 0.78)
+      gain.gain.setValueAtTime(0.72, now)
+      gain.gain.setValueAtTime(0.72, now + 0.55)
+      gain.gain.linearRampToValueAtTime(0, now + 0.78)
+      source.connect(gain).connect(context.destination)
+      source.start(now, 0, 0.67)
+    },
+    close() {
+      void context.close()
+    },
   }
-  voice.start(time)
-  voice.stop(time + 1.36)
 }

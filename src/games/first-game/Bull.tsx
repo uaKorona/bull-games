@@ -1,5 +1,8 @@
 import type { SVGProps } from 'react'
-export function Bull(props: SVGProps<SVGSVGElement>) {
+export function Bull({
+  sad,
+  ...props
+}: SVGProps<SVGSVGElement> & { sad: boolean }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -9,8 +12,14 @@ export function Bull(props: SVGProps<SVGSVGElement>) {
       <defs>
         <g id="eye">
           <ellipse rx="16" ry="21" fill="white" />
-          <ellipse cx="5" cy="2" rx="10" ry="14" fill="#311e29" />
-          <circle cx="8" cy="-4" r="4" fill="white" />
+          <ellipse
+            cx={sad ? 0 : 5}
+            cy={sad ? 7 : 2}
+            rx="10"
+            ry="14"
+            fill="#311e29"
+          />
+          <circle cx={sad ? 3 : 8} cy={sad ? 1 : -4} r="4" fill="white" />
         </g>
         <g id="leg">
           <rect width="23" height="45" rx="11" fill="#864332" />
@@ -63,13 +72,21 @@ export function Bull(props: SVGProps<SVGSVGElement>) {
           />
           <use href="#eye" x="-29" y="-20" />
           <use href="#eye" x="32" y="-20" />
+          {sad && (
+            <path
+              d="M-49 -40 Q-34 -41 -18 -51 M21 -51 Q37 -41 52 -40"
+              fill="none"
+              stroke="#51272a"
+              strokeWidth="7"
+            />
+          )}
           <ellipse cy="28" rx="64" ry="39" fill="#ffab90" />
           <g fill="#823b34">
             <ellipse cx="-23" cy="18" rx="7" ry="10" />
             <ellipse cx="25" cy="18" rx="7" ry="10" />
           </g>
           <path
-            d="M-14 40Q3 58 24 37"
+            d={sad ? 'M-19 51 Q3 28 25 51' : 'M-14 40Q3 58 24 37'}
             fill="none"
             stroke="#623035"
             strokeWidth="5"

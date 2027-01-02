@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Bull } from './Bull'
 import styles from './FirstGame.module.css'
-import { moo } from './moo'
+import { createMoo } from './moo'
 import grassImage from './grass.svg'
 import field from './field.svg'
 import { eat, initialGrass, sites, type Point } from './meadow'
@@ -16,25 +16,25 @@ export default function FirstGame() {
   const { t } = useTranslation()
   const [grass, setGrass] = useState(initialGrass)
   const [bullPosition, setBullPosition] = useState(sites[6])
+  const [sad, setSad] = useState(false)
   const [left, setLeft] = useState(false)
   const frame = useRef(0)
   const [walking, setWalking] = useState(false)
-  const audio = useRef<AudioContext | null>(null)
+  const audio = useRef<ReturnType<typeof createMoo> | null>(null)
   useEffect(
     () => () => {
       cancelAnimationFrame(frame.current)
-      void audio.current?.close()
+      audio.current?.close()
     },
     [],
   )
 
   function walk(target: Point) {
     cancelAnimationFrame(frame.current)
-    if (grass.includes(target) && window.AudioContext) {
+    if (window.AudioContext) {
       try {
-        audio.current ??= new AudioContext()
-        if (audio.current.state === 'suspended')
-          void audio.current.resume().catch(() => {})
+        audio.current ??= createMoo()
+        audio.current.resume()
       } catch {
         /* Sound is optional on restricted devices. */
       }
@@ -58,10 +58,12 @@ export default function FirstGame() {
       if (progress < 1) frame.current = requestAnimationFrame(step)
       else {
         setWalking(false)
-        if (grass.includes(target)) {
-          setGrass(eat(grass, target, Math.random()))
-          if (audio.current?.state === 'running') moo(audio.current)
+        const foundGrass = grass.some(({ site }) => site === target)
+        setSad(!foundGrass)
+        if (foundGrass) {
+          setGrass(eat(grass, target))
         }
+        void audio.current?.play(foundGrass ? 'happy' : 'sad')
       }
     }
     frame.current = requestAnimationFrame(step)
@@ -98,12 +100,12 @@ export default function FirstGame() {
           })
         }}
       >
-        {grass.map((site, index) => (
+        {grass.map(({ site, scale }, index) => (
           <button
             key={index}
             aria-label={t('firstGame.grass', { number: index + 1 })}
-            style={position(site)}
-            className="absolute grid w-[15%] -translate-1/2 cursor-pointer place-items-center rounded-full hover:brightness-110"
+            style={{ ...position(site), width: `${15 * scale}%` }}
+            className="absolute grid -translate-1/2 cursor-pointer place-items-center rounded-full hover:brightness-110"
             onClick={(event) => {
               event.stopPropagation()
               walk(site)
@@ -113,7 +115,10 @@ export default function FirstGame() {
           </button>
         ))}
         <Bull
-          aria-hidden="true"
+          sad={sad}
+          aria-busy={walking}
+          role="img"
+          aria-label={t(sad ? 'firstGame.sad' : 'firstGame.happy')}
           data-testid="bull"
           className={`pointer-events-none absolute w-[20%] -translate-1/2 ${walking ? styles.walking : ''}`}
           style={{

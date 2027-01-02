@@ -79,9 +79,10 @@ function GameRoute() {
       </RoutePanel>
     )
   return (
-    <RoutePanel title={t(game.titleKey)}>
+    <>
+      <h1 className="sr-only">{t(game.titleKey)}</h1>
       <GameLoader key={game.id} game={game} />
-    </RoutePanel>
+    </>
   )
 }
 

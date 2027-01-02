@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-72 -65 144 105"><g id="grass" stroke-linejoin="round">
+<ellipse cy="15" rx="69" ry="22" fill="#60ba51"/>
+<path fill="#12804c" stroke="#12804c" stroke-width="7" d="M-46 15Q-50 -6 -65 -17Q-38 -15 -29 -3L-36 -43Q-13 -32 -9 -13Q-7 -45 11 -56L15 -15Q32 -36 47 -34L37 -6L64 -15Q50 0 46 16Q0 32 -46 15"/>
+<path fill="#40c64f" d="M-43 11L-55 -10L-21 7L-31 -34L-5 -4L8 -46L12 2L40 -27L29 9L55 -9L41 13Q0 25 -43 11"/>
+<path fill="#c2f455" d="M-20 15L-35 -5L-10 8L-12 -18L4 7L24 -12L15 9L34 3L23 16Z"/>
+</g>
+</svg>
